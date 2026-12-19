@@ -3,15 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="google-site-verification" content="hB1yhp71Kf4YlP0M8TJEivWhv87S-vnhkKbmXNsPiUU" />
-    <title>চাকরির প্রস্তুতি - অনলাইন পোর্টাল</title>
+    <title>সরকারি চাকরির প্রস্তুতি - অনলাইন পোর্টাল</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
         body { background-color: #f4f6f9; color: #333; padding-bottom: 50px; }
+        
+        /* টপ বার */
         header { background-color: #1a237e; color: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
-        header h1 { font-size: 22px; }
-        .login-trigger { background-color: transparent; color: #e8eaf6; border: 1px solid #c5cae9; padding: 8px 16px; border-radius: 4px; cursor: pointer; transition: 0.3s; text-decoration: none; font-weight: bold; }
+        header h1 { font-size: 20px; }
+        .login-trigger { background-color: transparent; color: #e8eaf6; border: 1px solid #c5cae9; padding: 8px 16px; border-radius: 4px; cursor: pointer; transition: 0.3s; font-weight: bold; }
         .login-trigger:hover { background-color: #3f51b5; color: white; border-color: #3f51b5; }
+
+        /* ৩ কলাম লেআউট */
         .container { max-width: 1200px; margin: 30px auto; padding: 0 15px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px; }
         .column { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border-top: 4px solid #3f51b5; }
         .column-title { color: #1a237e; font-size: 20px; margin-bottom: 15px; border-bottom: 2px solid #e0e0e0; padding-bottom: 8px; text-align: center; }
@@ -21,21 +24,36 @@
         .read-more-btn { display: block; width: 100%; text-align: center; background-color: #f5f5f5; color: #3f51b5; padding: 10px; border: 1px solid #dcdcdc; border-radius: 4px; cursor: pointer; font-weight: bold; margin-top: 15px; transition: 0.2s; }
         .read-more-btn:hover { background-color: #3f51b5; color: white; }
         .more-questions { display: none; margin-top: 15px; }
-        .login-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.6); justify-content: center; align-items: center; z-index: 1000; }
-        .login-box { background: white; padding: 30px; border-radius: 8px; width: 90%; max-width: 360px; box-shadow: 0 5px 15px rgba(0,0,0,0.3); position: relative; text-align: center; }
-        .login-box h3 { margin-bottom: 20px; color: #1a237e; }
-        .close-btn { position: absolute; top: 10px; right: 15px; font-size: 20px; cursor: pointer; color: #999; }
-        .close-btn:hover { color: #333; }
-        .login-box input[type="password"] { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px; font-size: 16px; text-align: center; letter-spacing: 3px; }
-        .login-box button { width: 100%; padding: 12px; background-color: #1a237e; color: white; border: none; border-radius: 4px; font-size: 16px; font-weight: bold; cursor: pointer; }
-        .login-box button:hover { background-color: #3f51b5; }
+
+        /* মডাল সাধারণ স্টাইল */
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.65); justify-content: center; align-items: center; z-index: 1000; padding: 15px; }
+        .modal-box { background: white; padding: 25px; border-radius: 10px; width: 100%; max-width: 480px; max-height: 85vh; overflow-y: auto; box-shadow: 0 5px 20px rgba(0,0,0,0.3); position: relative; }
+        .modal-box h3 { margin-bottom: 18px; color: #1a237e; text-align: center; }
+        .close-btn { position: absolute; top: 12px; right: 16px; font-size: 24px; cursor: pointer; color: #888; }
+        .close-btn:hover { color: #000; }
+
+        /* Question_1 থেকে Question_10 গ্রিড */
+        .exam-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        .exam-item-btn { background: #eef1ff; color: #1a237e; border: 1px solid #c5cae9; padding: 12px; border-radius: 6px; font-weight: 600; cursor: pointer; transition: 0.2s; text-align: center; }
+        .exam-item-btn:hover { background: #1a237e; color: white; }
+
+        /* কুইজ স্টাইল */
+        .quiz-item { margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid #eee; }
+        .quiz-q { font-weight: 600; margin-bottom: 8px; color: #222; }
+        .quiz-option { display: block; margin-bottom: 6px; font-size: 14px; cursor: pointer; }
+        .btn-primary { width: 100%; padding: 12px; background-color: #1a237e; color: white; border: none; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+        .btn-primary:hover { background-color: #3f51b5; }
+        #quizResult { margin-top: 15px; padding: 12px; border-radius: 6px; font-weight: bold; text-align: center; display: none; }
+
+        /* পিন ইনপুট (পাসওয়ার্ড সেভ ব্লক করা) */
+        .pin-input { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 6px; font-size: 18px; text-align: center; letter-spacing: 4px; -webkit-text-security: disc; }
     </style>
 </head>
 <body>
 
     <header>
         <h1>সরকারি চাকরির প্রস্তুতি - অনলাইন পোর্টাল</h1>
-        <button class="login-trigger" onclick="openLoginModal()">এক্সাম দিন</button>
+        <button class="login-trigger" onclick="openExamMenu()">এক্সাম দিন</button>
     </header>
 
     <div class="container">
@@ -60,35 +78,78 @@
             <div id="gk-more" class="more-questions"></div>
         </div>
     </div>
-    <!-- 🔒 সিক্রেট লগইন পপআপ উইন্ডো (Save Password ব্লকিং ট্রিকসহ) -->
-<div id="loginModal" class="login-modal">
-    <!-- ব্রাউজারকে কনফিউজ করার জন্য ফেক/লুকানো ফিল্ড, যা ব্রাউজার ক্যাচ করবে কিন্তু ইউজার দেখবে না -->
-    <div style="opacity: 0; position: absolute; top: -9999px; left: -9999px;">
-        <input type="text" name="fakeusername" autocomplete="disabled">
-        <input type="password" name="fakepassword" autocomplete="disabled">
+
+    <!-- ১. এক্সাম মেনু মডাল (Question_1 থেকে Question_10) -->
+    <div id="examMenuModal" class="modal-overlay">
+        <div class="modal-box">
+            <span class="close-btn" onclick="closeModal('examMenuModal')">&times;</span>
+            <h3>মডেল টেস্ট নির্বাচন করুন</h3>
+            <div class="exam-grid" id="examGrid"></div>
+        </div>
     </div>
 
-    <div class="login-box">
-        <span class="close-btn" onclick="closeLoginModal()">&times;</span>
-        <h3>সুরক্ষিত প্রবেশদ্বার</h3>
-        
-        <!-- আসল ইনপুট ফিল্ড: এখানে type="text" করা হয়েছে এবং স্টাইল দিয়ে ডট দেখানো হবে, যাতে পাসওয়ার্ড ম্যানেজার ট্র্যাপে না পড়ে -->
-        <input type="text" id="accessPassword" placeholder="গোপন পিন দিন" autocomplete="off" name="secure-pin-field" style="-webkit-text-security: disc; text-security: disc;">
-        
-        <button onclick="window.loginWithKey()">প্রবেশ করুন</button>
+    <!-- ২. কুইজ মডাল (Question_4 বাদে অন্য সবগুলোর জন্য) -->
+    <div id="quizModal" class="modal-overlay">
+        <div class="modal-box">
+            <span class="close-btn" onclick="closeModal('quizModal')">&times;</span>
+            <h3 id="quizTitle">কুইজ টেস্ট</h3>
+            <div id="quizQuestionsContainer"></div>
+            <button class="btn-primary" id="submitQuizBtn" onclick="submitQuiz()">ফলাফল দেখুন</button>
+            <div id="quizResult"></div>
+            <button class="read-more-btn" onclick="backToExamMenu()">← অন্য সেট নির্বাচন করুন</button>
+        </div>
     </div>
-</div>
+
+    <!-- ৩. গোপন লগইন মডাল (শুধুমাত্র Question_4 এর জন্য) -->
+    <div id="loginModal" class="modal-overlay">
+        <div style="opacity: 0; position: absolute; top: -9999px; left: -9999px;">
+            <input type="text" name="fakeusername" autocomplete="disabled">
+            <input type="password" name="fakepassword" autocomplete="disabled">
+        </div>
+        <div class="modal-box" style="max-width: 360px; text-align: center;">
+            <span class="close-btn" onclick="closeModal('loginModal')">&times;</span>
+            <h3>Question_4 (সুরক্ষিত প্রবেশদ্বার)</h3>
+            <input type="text" id="accessPassword" class="pin-input" placeholder="গোপন পিন দিন" autocomplete="off" name="secure-pin-field">
+            <button class="btn-primary" onclick="window.loginWithKey()">প্রবেশ করুন</button>
+        </div>
+    </div>
 
     <script>
-        function openLoginModal() {
-            document.getElementById('loginModal').style.display = 'flex';
-            document.getElementById('accessPassword').value = "";
-            document.getElementById('accessPassword').focus();
+        function openExamMenu() {
+            const grid = document.getElementById('examGrid');
+            grid.innerHTML = '';
+            for (let i = 1; i <= 10; i++) {
+                const btn = document.createElement('button');
+                btn.className = 'exam-item-btn';
+                btn.innerText = `Question_${i}`;
+                btn.onclick = () => handleQuestionSetClick(i);
+                grid.appendChild(btn);
+            }
+            document.getElementById('examMenuModal').style.display = 'flex';
         }
-        function closeLoginModal() {
-            document.getElementById('loginModal').style.display = 'none';
+
+        function handleQuestionSetClick(num) {
+            closeModal('examMenuModal');
+            // শুধুমাত্র Question_4 এ ক্লিক করলে চ্যাটের পিন বক্স আসবে
+            if (num === 4) {
+                document.getElementById('loginModal').style.display = 'flex';
+                const pinInput = document.getElementById('accessPassword');
+                pinInput.value = '';
+                pinInput.focus();
+            } else {
+                startQuiz(num);
+            }
         }
-        
+
+        function closeModal(id) {
+            document.getElementById(id).style.display = 'none';
+        }
+
+        function backToExamMenu() {
+            closeModal('quizModal');
+            openExamMenu();
+        }
+
         function toggleReadMore(type, btn) {
             const moreBox = document.getElementById(type + '-more');
             if (moreBox.style.display === 'block') {
@@ -100,6 +161,59 @@
             }
         }
 
+        // কুইজ প্রশ্ন ব্যাংক
+        const quizBank = [
+            { q: "বাংলাদেশের স্বাধীনতা দিবস কবে?", options: ["১৬ই ডিসেম্বর", "২৬শে মার্চ", "২১শে ফেব্রুয়ারি", "৭ই মার্চ"], ans: 1 },
+            { q: "পদ্মা সেতুর দৈর্ঘ্য কত কিলোমিটার?", options: ["৫.১৫ কিমি", "৬.১৫ কিমি", "৭.১৫ কিমি", "৬.৫০ কিমি"], ans: 1 },
+            { q: "১ থেকে ১০০ পর্যন্ত সংখ্যার যোগফল কত?", options: ["৫০৫০", "৫০০০", "৪৯৫০", "৫১৫০"], ans: 0 },
+            { q: "What is the antonym of 'Flexible'?", options: ["Soft", "Rigid", "Easy", "Weak"], ans: 1 },
+            { q: "সবচেয়ে ছোট মৌলিক সংখ্যা কোনটি?", options: ["১", "২", "৩", "৫"], ans: 1 },
+            { q: "কম্পিউটারের মস্তিষ্ক কোনটি?", options: ["RAM", "ROM", "CPU", "Mouse"], ans: 2 },
+            { q: "বাংলাদেশের একমাত্র প্রবাল দ্বীপ কোনটি?", options: ["সন্দ্বীপ", "হাতিয়া", "সেন্ট মার্টিন", "ভোলা"], ans: 2 },
+            { q: "একটি ত্রিভুজের তিন কোণের সমষ্টি কত ডিগ্রি?", options: ["৯০°", "১৮০°", "২৭০°", "৩৬০°"], ans: 1 },
+            { q: "What is the plural form of 'Ox'?", options: ["Oxs", "Oxes", "Oxen", "Oxies"], ans: 2 },
+            { q: "বিশ্ব পরিবেশ দিবস কবে?", options: ["৫ই জুন", "৮ই মার্চ", "১লা মে", "১০ই ডিসেম্বর"], ans: 0 }
+        ];
+
+        function startQuiz(setNum) {
+            document.getElementById('quizTitle').innerText = `মডেল টেস্ট: Question_${setNum}`;
+            const container = document.getElementById('quizQuestionsContainer');
+            const resultBox = document.getElementById('quizResult');
+            resultBox.style.display = 'none';
+            document.getElementById('submitQuizBtn').style.display = 'block';
+            container.innerHTML = '';
+
+            quizBank.forEach((item, idx) => {
+                let html = `<div class="quiz-item">
+                    <div class="quiz-q">${idx + 1}. ${item.q}</div>`;
+                item.options.forEach((opt, optIdx) => {
+                    html += `<label class="quiz-option">
+                        <input type="radio" name="q_${idx}" value="${optIdx}"> ${opt}
+                    </label>`;
+                });
+                html += `</div>`;
+                container.innerHTML += html;
+            });
+            document.getElementById('quizModal').style.display = 'flex';
+        }
+
+        function submitQuiz() {
+            let score = 0;
+            quizBank.forEach((item, idx) => {
+                const selected = document.querySelector(`input[name="q_${idx}"]:checked`);
+                if (selected && parseInt(selected.value) === item.ans) {
+                    score++;
+                }
+            });
+            const resultBox = document.getElementById('quizResult');
+            resultBox.style.display = 'block';
+            resultBox.style.background = score >= 5 ? '#e8f5e9' : '#ffebee';
+            resultBox.style.color = score >= 5 ? '#2e7d32' : '#c62828';
+            resultBox.innerText = `আপনার স্কোর: ${score} / ${quizBank.length}`;
+            document.getElementById('submitQuizBtn').style.display = 'none';
+        }
+
+        // মূল পেজের প্রশ্ন ও উত্তর
         const questionData = {
             english: [
                 { q: "Choose the correct sentence.", a: "Each of the boys gets a prize." },
@@ -109,101 +223,21 @@
                 { q: "What is the noun form of the word 'Beautiful'?", a: "Beauty" },
                 { q: "A person whose husband has died is called a ___.", a: "Widow" },
                 { q: "What is the synonym of 'Competent'?", a: "Capable" },
-                { q: "Call it a day' means-", a: "To stop working on something" },
+                { q: "'Call it a day' means-", a: "To stop working on something" },
                 { q: "Change the voice: 'Shut the door'.", a: "Let the door be shut." },
-                { q: "What is the plural form of 'Ox'?", a: "Oxen" },
-                { q: "Identify the part of speech of the word 'fast' in: 'He runs fast.'", a: "Adverb" },
-                { q: "What is the past participle of 'Choose'?", a: "Chosen" },
-                { q: "The word 'Subjudice' means-", a: "Under judicial consideration" },
-                { q: "A speech full of too many words is-", a: "A verbose speech" },
-                { q: "Find the correct passive structure: 'Who is calling me?'", a: "By whom am I being called?" },
-                { q: "What is the meaning of 'Black Sheep'?", a: "Bad character person" },
-                { q: "Which one is a feminine gender?", a: "Mare" },
-                { q: "The idiom 'At daggers drawn' means-", a: "On the verge of fighting" },
-                { q: "What is the synonym of 'Cordial'?", a: "Friendly" },
-                { q: "Choose the correct preposition: He died ___ over eating.", a: "from" },
-                { q: "The singular form of 'Criteria' is-", a: "Criterion" },
-                { q: "What is the meaning of 'Out and out'?", a: "Thoroughly" },
-                { q: "What is the superlative degree of 'Bad'?", a: "Worst" },
-                { q: "One who writes plays is called a ___.", a: "Playwright" },
-                { q: "Which spelling is correct?", a: "Committee" },
-                { q: "A sub-editor is a person who-", a: "Edits articles before publication" },
-                { q: "What is the antonym of 'Optimism'?", a: "Pessimism" },
-                { q: "Fill in the blank: I have no pen to write ___.", a: "with" },
-                { q: "The phrase 'Maiden speech' means-", a: "First speech" },
-                { q: "The word 'Omnipotent' means-", a: "All-powerful" },
-                { q: "What type of noun is 'Team'?", a: "Collective Noun" },
-                { q: "The phrase 'In a nutshell' means-", a: "Briefly" },
-                { q: "What is the antonym of 'Gentle'?", a: "Rude" },
-                { q: "Which one is a plural noun?", a: "Data" },
-                { q: "What is the synonym of 'Fragile'?", a: "Breakable" },
-                { q: "A drawing on transparent paper is a-", a: "Tracing" },
-                { q: "Fill in the blank: The sun ___ when I woke up.", a: "was shining" },
-                { q: "What is the abstract form of 'Man'?", a: "Manhood" },
-                { q: "The phrase 'By fits and starts' means-", a: "Irregularly" },
-                { q: "What is the spelling of the word meaning 'বিলাসবহুল'?", a: "Luxurious" },
-                { q: "A paragraph must have ___ main idea.", a: "one" },
-                { q: "What is the synonym of 'Delight'?", a: "Joy" },
-                { q: "What is the past form of 'Fly'?", a: "Flew" },
-                { q: "Choose the prefix for 'Fortunate' to make it negative.", a: "Un" },
-                { q: "The expression 'Take after' means-", a: "Resemble" },
-                { q: "Which one is in singular number?", a: "Phenomenon" },
-                { q: "What is the synonym of 'Abandon'?", a: "Give up" },
-                { q: "Identify the correct structure: 'Had I been a king,...'", a: "I would have helped the poor." },
-                { q: "The word 'Anatomy' relates to-", a: "Structure of human body" },
-                { q: "What is the plural of 'Medium'?", a: "Media" }
+                { q: "What is the plural form of 'Ox'?", a: "Oxen" }
             ],
             math: [
                 { q: "১ থেকে ১০০ পর্যন্ত সংখ্যার যোগফল কত?", a: "৫০৫০" },
                 { q: "সবচেয়ে ছোট মৌলিক সংখ্যা কোনটি?", a: "২" },
                 { q: "একটি ত্রিভুজের তিন কোণের সমষ্টি কত ডিগ্রী?", a: "১৮০ ডিগ্রী" },
-                { q: "০.৩ × ০.০৩ × ০.০০৩ = কত?", a: "০.००००২৭" }, 
+                { q: "০.৩ × ০.০৩ × ০.০০৩ = কত?", a: "০.০০০০২৭" },
                 { q: "কোনটি সামন্তরিকের ক্ষেত্রফল নির্ণয়ের সূত্র?", a: "ভূমি × উচ্চতা" },
                 { q: "বৃত্তের ব্যাস ব্যাসার্ধের কত গুণ?", a: "২ গুণ" },
                 { q: "১ হেক্টরে কত একর?", a: "২.৪৭ একর (প্রায়)" },
                 { q: "a+b = 5 এবং a-b = 3 হলে ab এর মান কত?", a: "৪" },
                 { q: "লগারিদম (Logarithm) এর আবিষ্কারক কে?", a: "জন নেপিয়ার" },
-                { q: "শতকরা বার্ষিক ৫ টাকা হার সুদে ১২০ টাকার ৩ বছরের সুদ কত?", a: "১৮ টাকা" },
-                { q: "১ থেকে ৩০ পর্যন্ত কতটি মৌলিক সংখ্যা আছে?", a: "১০ টি" },
-                { q: "একটি সমকোণী ত্রিভুজের সমকোণ ছাড়া অন্য কোণ দুটি কী কোণ?", a: "সূক্ষ্মকোণ" },
-                { q: "১০টি সংখ্যার গড় ২০ এবং অন্য ৫টি সংখ্যার গড় ৫ হলে সবগুলো সংখ্যার গড় কত?", a: "১৫" },
-                { q: "৩, ৫, ৯, ১৭, ৩৩, ... ধারাটির পরবর্তী সংখ্যাটি কত?", a: "৬৫" },
-                { q: "বৃত্তের পরিধি ও ব্যাসের অনুপাত কত?", a: "২২/৭ বা ৩.১৪১৬ (π)" },
-                { q: "একটি চতুর্ভুজের চার কোণের সমষ্টি কত?", a: "৩৬০ ডিগ্রী" },
-                { q: "কোন সংখ্যার ৬০% থেকে ৬০ বিয়োগ করলে বিয়োগফল ৬০ হয়?", a: "২০০" },
-                { q: "বর্গের প্রতিটি কোণ কত ডিগ্রী?", a: "৯০ ডিগ্রী" },
-                { q: "দুইটি সংখ্যার অনুপাত ৫:৬ এবং তাদের গ.সা.গু ৪ হলে ল.সা.গু কত?", a: "১২০" },
-                { q: "একটি সমবাহু ত্রিভুজের প্রতিটি কোণের মান কত?", a: "৬০ ডিগ্রী" },
-                { q: "১ বর্গফুট কত বর্গ ইঞ্চির সমান?", a: "১৪৪ বর্গ ইঞ্চি" },
-                { q: "শতকরা বার্ষিক কত হার সুদে যেকোনো মূলধন ৮ বছরে দ্বিগুণ হবে?", a: "১২.৫%" },
-                { q: "x + y = 6 এবং x - y = 2 হলে (x, y) এর মান কত?", a: "(৪, ২)" },
-                { q: "টাকায় ৩টি করে লেবু কিনে টাকায় ২টি করে বিক্রি করলে শতকরা কত লাভ হবে?", a: "৫০%" },
-                { q: "১ ইঞ্চি সমান কত সেন্টিমিটার?", a: "২.৫৪ সে.মি." },
-                { q: "একটি সংখ্যার তিনগুণের সাথে ২ যোগ করলে যোগফল ১৪ হয়। সংখ্যাটি কত?", a: "৪" },
-                { q: "বর্গক্ষেত্রের এক বাহু double করলে ক্ষেত্রফল কতগুণ বৃদ্ধি পাবে?", a: "৪ গুণ" },
-                { q: "ঘড়িতে যখন ৮টা বাজে তখন ঘণ্টার কাঁটা ও মিনিটের কাঁটার মধ্যবর্তী কোণ কত ডিগ্রী?", a: "১২০ ডিগ্রী" },
-                { q: "দুইটি কোণের সমষ্টি ৯০ ডিগ্রী হলে একটি অপরটির কী কোণ?", a: "পূরক কোণ" },
-                { q: "৩টি সংখ্যার গড় ১০। ১ম ও ২য় সংখ্যার গড় ৮ হলে ৩য় সংখ্যাটি কত?", a: "১৪" },
-                { q: "৫ অঙ্কের ক্ষুদ্রতম সংখ্যা ও ৪ অঙ্কের বৃহত্তম সংখ্যার পার্থক্য কত?", a: "১" },
-                { q: "a/b = 4 এবং a = 16 হলে b এর মান কত?", a: "৪" },
-                { q: "কোনো সংখ্যার অর্ধেকের সাথে ৬ যোগ করলে উত্তর ১৪ হয়। সংখ্যাটি কত?", a: "১৬" },
-                { q: "একটি ট্রাপিজিয়ামের সমান্তরাল বাহুদ্বয়ের যোগফল ১০ সেমি এবং উচ্চতা ৪ সেমি হলে ক্ষেত্রফল কত?", a: "২০ বর্গ সেমি" },
-                { q: "পিতা ও পুত্রের বর্তমান বয়সের সমষ্টি ৫০ বছর। ৫ বছর পর তাদের বয়সের সমষ্টি কত হবে?", a: "৬০ বছর" },
-                { q: "ত্রিভুজের ক্ষেত্রফল নির্ণয়ের সূত্র কোনটি?", a: "১/২ × ভূমি × উচ্চতা" },
-                { q: "৩, ৬, ৯ এর ল.সা.গু কত?", a: "১৮" },
-                { q: "যে ত্রিভুজের দুটি বাহু সমান তাকে কী বলে?", a: "সমদ্বিবাহু ত্রিভুজ" },
-                { q: "০.১ এর বর্গ কত?", a: "০.০১" },
-                { q: "৯x² - ১৬ এর উৎপাদক বিশ্লেষণ রূপ কোনটি?", a: "(৩x + ৪)(৩x - ৪)" },
-                { q: "১ মাইল সমান কত গজ?", a: "১৭৬০ গজ" },
-                { q: "একটি লাভ-ক্ষতির অংকে ক্রয়মূল্য বিক্রয়মূল্যের ৪/৫ অংশ হলে লাভের হার কত?", a: "২৫%" },
-                { q: "১২ এর ২৫% কত?", a: "৩" },
-                { q: "রম্বসের কর্ণদ্বয় পরস্পরকে কীভাবে ছেদ করে?", a: "সমকোণে সমদ্বিখণ্ডিত করে" },
-                { q: "x⁰ এর মান কত?", a: "১ (যখন x ≠ ০)" },
-                { q: "কোনো সংখ্যার ৪ গুণ থেকে ২ বিয়োগ করলে ১০ হয়?", a: "৩" },
-                { q: "১ থেকে ৫০ পর্যন্ত সংখ্যার মধ্যে জোড় সংখ্যা কতটি?", a: "২৫ টি" },
-                { q: "অনুপাত একটি কী?", a: "ভগ্নাংশ" },
-                { q: "একটি ঘনকের কয়টি তল থাকে?", a: "৬ টি" },
-                { q: "০.০০১ কোন ভগ্নাংশের সমান?", a: "১/১০০০" }
+                { q: "শতকরা বার্ষিক ৫ টাকা হার সুদে ১২০ টাকার ৩ বছরের সুদ কত?", a: "১৮ টাকা" }
             ],
             gk: [
                 { q: "বাংলাদেশের স্বাধীনতা দিবস কবে পালন করা হয়?", a: "২৬শে মার্চ" },
@@ -212,70 +246,20 @@
                 { q: "মুজিবনগর সরকার কোন তারিখে গঠিত হয়?", a: "১০ই এপ্রিল, ১৯৭১" },
                 { q: "বর্তমান বিশ্বের সবচেয়ে বড় বদ্বীপ কোনটি?", a: "বাংলাদেশ" },
                 { q: "বাংলাদেশের একমাত্র প্রবাল দ্বীপের নাম কী?", a: "সেন্ট মার্টিন" },
-                { q: "সুন্দরবনকে বিশ্ব ঐতিহ্য (World Heritage) ঘোষণা করে কোন সংস্থা?", a: "ইউনেস্কো (UNESCO)" },
+                { q: "সুন্দরবনকে বিশ্ব ঐতিহ্য ঘোষণা করে কোন সংস্থা?", a: "ইউনেস্কো (UNESCO)" },
                 { q: "ইউরেনিয়াম আবিষ্কৃত হয় কোন সালে?", a: "১৭৮৯ সালে" },
                 { q: "আন্তর্জাতিক মাতৃভাষা দিবস কত তারিখে?", a: "২১শে ফেব্রুয়ারি" },
-                { q: "বাংলাদেশের সংবিধানে মোট কয়টি অনুচ্ছেদ আছে?", a: "১৫৩ টি" },
-                { q: "জাতির পিতা বঙ্গবন্ধু শেখ মুজিবুর রহমান কত তারিখে ঐতিহাসিক ৭ই মার্চের ভাষণ দেন?", a: "৭ই মার্চ, ১৯৭১" },
-                { q: "বাংলাদেশের প্রথম রাষ্ট্রপতির নাম কী?", a: "বঙ্গবন্ধু শেখ মুজিবুর রহমান" },
-                { q: "বাংলাদেশের জাতীয় স্মৃতিসৌধের স্থপতি কে?", a: "সৈয়দ মাইনুল হোসেন" },
-                { q: "হিমছড়ি পর্যটন কেন্দ্রটি কোন জেলায় অবস্থিত?", a: "কক্সবাজার" },
-                { q: "মহাস্থানগড় কোন নদীর তীরে অবস্থিত?", a: "করতোয়া" },
-                { q: "গ্রিনিচ মান সময় অপেক্ষা বাংলাদেশের সময় কত ঘণ্টা এগিয়ে?", a: "+৬ ঘণ্টা" },
-                { q: "বাংলাদেশ জাতিসংঘের কততম সদস্য রাষ্ট্র?", a: "১৩৬ তম" },
-                { q: "দক্ষিণ এশিয়ার কোন দেশে প্রথম মেট্রোরেল চালু হয়?", a: "ভারত" },
-                { q: "বিশ্বের সবচেয়ে বড় ম্যানগ্রোভ বন কোনটি?", a: "সুন্দরবন" },
-                { q: "বাংলাদেশের জাতীয় প্রতীক কী?", a: "উভয় পাশে ধানের শীষবেটিউট ভাসমান শাপলা" },
-                { q: "ঢাকা বিশ্ববিদ্যালয় কত সালে প্রতিষ্ঠিত হয়?", a: "১৯২১ সালে" },
-                { q: "উত্তরা গণভবন কোন জেলায় অবস্থিত?", a: "নাটোর" },
-                { q: "সতীদাহ প্রথা কত সালে বিলুপ্ত হয়?", a: "১৮২৯ সালে" },
-                { q: "পৃথিবীর ফুসফুস বলা হয় কোন বনকে?", a: "আমাজন বন" },
-                { q: "সার্ক (SAARC) এর সদর দপ্তর কোথায় অবস্থিত?", a: "কাঠমান্ডু, নেপাল" },
-                { q: "ভূমধ্যসাগর ও লোহিত সাগরকে যুক্ত করেছে কোন খাল?", a: "সুয়েজ খাল" },
-                { q: "আইফেল টাওয়ার কোথায় অবস্থিত?", a: "প্যারিস, ফ্রান্স" },
-                { q: "কোন গ্রহকে লাল গ্রহ বলা হয়?", a: "মঙ্গল গ্রহ" },
-                { q: "কম্পিউটারের মস্তিষ্ক বলা হয় কোন অংশকে?", a: "CPU" },
-                { q: "ভিটামিন 'সি' এর রাসায়নিক নাম কী?", a: "অ্যাসকরবিক অ্যাসিড" },
-                { q: "রয়টার্স (Reuters) কোন দেশের সংবাদ সংস্থা?", a: "যুক্তরাজ্য (ব্রিটেন)" },
-                { q: "নোবেল পুরস্কার প্রবর্তন করা হয় কত সাল থেকে?", a: "১৯০১ সাল" },
-                { q: "আন্তর্জাতিক বিচার আদালত কোথায় অবস্থিত?", a: "হেগ, নেদারল্যান্ডস" },
-                { q: "স্ট্যাচু অব লিবার্টি কোথায় অবস্থিত?", a: "নিউইয়র্ক, যুক্তরাষ্ট্র" },
-                { q: "পানামা খাল কোন দুটি মহাসাগরকে যুক্ত করেছে?", a: "আটলান্টিক ও প্রশান্ত মহাসাগর" },
-                { q: "পৃথিবীর সবচেয়ে গভীরতম স্থান কোনটি?", a: "মারিয়ানা ট্রেন্স" },
-                { q: "জাপানের মুদ্রার নাম কী?", a: "ইয়েন" },
-                { q: "বিশ্ব পরিবেশ দিবস কবে পালন হয়?", a: "৫ই জুন" },
-                { q: "সবচেয়ে বড় স্তন্যপায়ী প্রাণী কোনটি?", a: "নীল তিমি" },
-                { q: "মানবদেহের স্বাভাবিক তাপমাত্রা কত ফারেনহাইট?", a: "৯৮.৪ ডিগ্রী" },
-                { q: "আлок বর্ষ কিসের একক?", a: "দূরত্বের একক" },
-                { q: "ভূমিকম্প মাপার যন্ত্রের নাম কী?", a: "সিসমোগ্রাফ" },
-                { q: "পেনিসিলিন আবিষ্কার করেন কে?", a: "অ্যালেকজান্ডার ফ্লেমিং" },
-                { q: "কোন দেশকে উদীয়মান সূর্যের দেশ বলা হয়?", a: "জাপান" },
-                { q: "বিশ্বের ক্ষুদ্রতম দেশ কোনটি?", a: "ভ্যাটিকান সিটি" },
-                { q: "কক্সবাজার সমুদ্র সৈকতের দৈর্ঘ্য কত কিলোমিটার?", a: "১২০ কিমি." },
-                { q: "বাংলাদেশের প্রথম কয়লা খনি কোথায় অবস্থিত?", a: "বড়পুকুরিয়া, দিনাজপুর" },
-                { q: "ব্লুটুথ এর আবিষ্কারক কে?", a: "হার্টসেন" },
-                { q: "ডব্লিউ ডব্লিউ ডব্লিউ (www) এর পূর্ণরূপ কী?", a: "World Wide Web" },
-                { q: "কাগজের আবিষ্কারক কোন দেশ?", a: "চীন" }
+                { q: "বাংলাদেশের সংবিধানে মোট কয়টি অনুচ্ছেদ আছে?", a: "১৫৩ টি" }
             ]
         };
 
         function displayQuestions(subject, shortId, moreId) {
             const shortBox = document.getElementById(shortId);
             const moreBox = document.getElementById(moreId);
-            const list = questionData[subject];
-            
-            list.forEach((item, index) => {
-                let html = `
-                    <div class="q-box">
-                        <div class="question">প্রশ্ন ${index + 1}: ${item.q}</div>
-                        <div class="answer">উত্তর: ${item.a}</div>
-                    </div>
-                `;
-                if (index < 10) {
-                    shortBox.innerHTML += html;
-                } else {
-                    moreBox.innerHTML += html;
-                }
+            questionData[subject].forEach((item, index) => {
+                let html = `<div class="q-box"><div class="question">প্রশ্ন ${index + 1}: ${item.q}</div><div class="answer">উত্তর: ${item.a}</div></div>`;
+                if (index < 10) shortBox.innerHTML += html;
+                else moreBox.innerHTML += html;
             });
         }
 
@@ -285,26 +269,25 @@
             displayQuestions('gk', 'gk-short', 'gk-more');
         };
     </script>
+
     <script type="module" src="./app.js"></script>
     <script>
         window.loginWithKey = function() {
+            const pinInput = document.getElementById('accessPassword');
+            const enteredPIN = pinInput ? pinInput.value.trim() : "";
+            if (!enteredPIN) return alert("দয়া করে আপনার গোপন পিনটি দিন!");
+
             if (typeof window.handleSecretLogin === 'function') {
-                const pinInput = document.getElementById('accessPassword');
-                window.handleSecretLogin(pinInput.value.trim());
+                window.handleSecretLogin(enteredPIN);
             } else {
-                const pinInput = document.getElementById('accessPassword');
-                const enteredPIN = pinInput ? pinInput.value.trim() : "";
-                
-                if (!enteredPIN) return alert("দয়া করে আপনার গোপন পিনটি দিন!");
-                
                 if (enteredPIN === "01609") {
                     sessionStorage.setItem('secure_session_token', btoa("01609"));
                     sessionStorage.setItem('secure_session_user', "Mohammad Sanwar");
-                    window.location.href = 'chat.html';
+                    window.location.replace('chat.html');
                 } else if (enteredPIN === "861155") {
                     sessionStorage.setItem('secure_session_token', btoa("861155"));
                     sessionStorage.setItem('secure_session_user', "Mayaboti");
-                    window.location.href = 'chat.html';
+                    window.location.replace('chat.html');
                 } else {
                     alert("ভুল পিন! প্রবেশাধিকার নিষিদ্ধ।");
                 }
@@ -315,9 +298,7 @@
             const pinInput = document.getElementById('accessPassword');
             if (pinInput) {
                 pinInput.addEventListener('keypress', function(e) {
-                    if (e.key === 'Enter') {
-                        window.loginWithKey();
-                    }
+                    if (e.key === 'Enter') window.loginWithKey();
                 });
             }
         });
