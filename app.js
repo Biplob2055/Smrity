@@ -3,22 +3,25 @@ import {
 } from './firebase.js';
 import { getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-// 🔒 চ্যাটরুমের একমাত্র গোপন আইডি
 const chatRoomId = "secret_secure_private_room_2026";
 
-// 👥 দুজনের জন্য দুটি সম্পূর্ণ আলাদা গোপন পিন (PIN)
 const PIN_USER_ONE = "01609"; // Mohammad Sanwar
 const PIN_USER_TWO = "861155"; // Mayaboti
 
-// ব্রাউজারের মেমোরিতে সাময়িক ডাটা রাখার ভেরিয়েবল
 let currentUserPIN = null;
 let currentUserName = null;
 let replyText = "";
 let currentSelectedMsgId = null;
 
-/* ==========================================================================
-   ১. সম্পূর্ণ নিরাপদ পিন লগইন সিস্টেম
-   ========================================================================== */
+function scrollToBottom() {
+  const mainArea = document.getElementById('messages');
+  if (mainArea) {
+    setTimeout(() => {
+      mainArea.scrollTop = mainArea.scrollHeight;
+    }, 120);
+  }
+}
+
 window.loginWithKey = function() {
   try {
     const pinInput = document.getElementById('accessPassword');
@@ -41,7 +44,6 @@ window.loginWithKey = function() {
     sessionStorage.setItem('secure_session_user', currentUserName);
 
     pinInput.value = "";
-    // হিস্ট্রিতে লগইন স্টেট না রেখে সরাসরি চ্যাট পেজে যাওয়া
     window.location.replace('chat.html');
   } catch (err) {
     console.error("লগইন এরর:", err);
@@ -67,7 +69,6 @@ window.handleSecretLogin = function(enteredPIN) {
   }
 };
 
-// পেজ লোড হওয়ার সময় সেশন চেক ও ইউজারনেম সেট করা
 function checkSessionSecurity() {
   try {
     const token = sessionStorage.getItem('secure_session_token');
@@ -88,6 +89,21 @@ function checkSessionSecurity() {
         titleEl.innerText = partnerName;
       }
 
+      const msgInput = document.getElementById('messageInput');
+      if (msgInput) {
+        msgInput.addEventListener('focus', scrollToBottom);
+      }
+
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', () => {
+          const chatBody = document.querySelector('.chat-body');
+          if (chatBody) {
+            chatBody.style.height = `${window.visualViewport.height}px`;
+          }
+          scrollToBottom();
+        });
+      }
+
       setTimeout(() => {
         try { updateLiveStatus(true); } catch (e) {}
         try { listenPartnerStatus(); } catch (e) {}
@@ -106,7 +122,6 @@ function checkSessionSecurity() {
   }
 }
 
-// সেশন ও স্ক্রিন সম্পূর্ণ পরিষ্কার করে রিডাইরেক্ট (replace ব্যবহার করা হয়েছে)
 function clearSessionAndRedirect() {
   try { updateLiveStatus(false); } catch (e) {}
   sessionStorage.clear();
@@ -121,9 +136,6 @@ window.logout = function() {
   clearSessionAndRedirect();
 };
 
-/* ==========================================================================
-   ২. অটো-লগআউট এবং ব্যাক বাটন (BFCache) ব্লকার
-   ========================================================================== */
 function handleUltraSecurityLogout() {
   if (window.location.pathname.includes('chat.html')) {
     try { updateLiveStatus(false); } catch (e) {}
@@ -134,7 +146,6 @@ function handleUltraSecurityLogout() {
   }
 }
 
-// ব্যাক বাটন চেপে পেজে ফিরলে ক্যাশ থেকে পুরনো বা ডিলিট করা মেসেজ দেখানো বন্ধ করবে
 window.addEventListener('pageshow', (event) => {
   if (window.location.pathname.includes('chat.html')) {
     if (event.persisted || !sessionStorage.getItem('secure_session_token')) {
@@ -155,9 +166,6 @@ window.addEventListener('pagehide', handleUltraSecurityLogout);
 window.addEventListener('beforeunload', handleUltraSecurityLogout);
 window.addEventListener('unload', handleUltraSecurityLogout);
 
-/* ==========================================================================
-   ৩. স্ট্যাটাস এবং চ্যাটরুম লজিক
-   ========================================================================== */
 async function updateLiveStatus(isOnline) {
   if (!currentUserName || !db) return;
   try {
@@ -209,9 +217,6 @@ function listenPartnerStatus() {
   } catch (e) {}
 }
 
-/* ==========================================================================
-   ৪. চ্যাট মেসেজিং ও রিয়েলটাইম ডিসপ্লে
-   ========================================================================== */
 function loadPrivateChatMessages() {
   if (!chatRoomId || !db) return;
   try {
@@ -233,7 +238,7 @@ function loadPrivateChatMessages() {
         }
 
         let div = document.createElement('div');
-        div.id = `msg-${msgId}`; // তাৎক্ষণিক ডিলিটের সুবিধার জন্য ইউনিক আইডি
+        div.id = `msg-${msgId}`;
         const isMe = data.sender === currentUserName;
         div.className = isMe ? "message me" : "message other";
 
@@ -266,8 +271,7 @@ function loadPrivateChatMessages() {
         box.appendChild(div);
       });
       
-      const mainArea = document.getElementById('messages');
-      if (mainArea) mainArea.scrollTop = mainArea.scrollHeight;
+      scrollToBottom();
     });
   } catch (error) {
     console.error("মেসেজ লোড এরর:", error);
@@ -296,6 +300,7 @@ window.sendMessage = async function() {
     if (typingIndicator) typingIndicator.innerText = "";
     
     await updateDoc(doc(db, "users", currentUserName), { typing: false });
+    scrollToBottom();
   } catch (error) {
     console.error("মেসেজ পাঠাতে সমস্যা:", error);
   }
@@ -340,18 +345,13 @@ window.toggleEmojiMenu = function() {
   if (menu) menu.style.display = menu.style.display === 'flex' ? 'none' : 'flex'; 
 };
 
-/* ==========================================================================
-   ৫. সম্পূর্ণ নিরাপদ ডিলিট ও অল ক্লিয়ার (ব্যাকআপ ছাড়া স্থায়ীভাবে মুছে যাবে)
-   ========================================================================== */
 window.deleteTargetMsg = async function(msgId) {
   if (!chatRoomId || !db) return;
   if (confirm("আপনি কি এই মেসেজটি ডিলিট করতে চান?")) {
     try {
-      // স্ক্রিন থেকেও সাথে সাথে ওই মেসেজটি সরিয়ে ফেলা
       const msgEl = document.getElementById(`msg-${msgId}`);
       if (msgEl) msgEl.remove();
 
-      // ডাটাবেজ থেকে স্থায়ীভাবে ডিলিট
       await deleteDoc(doc(db, 'rooms', chatRoomId, 'messages', msgId));
     } catch (error) {
       console.error("ডিলিট এরর:", error);
@@ -363,7 +363,6 @@ window.clearAllMessages = async function() {
   if (!chatRoomId || !db) return;
   if (confirm("আপনি কি নিশ্চিত যে সম্পূর্ণ চ্যাটরুম খালি করতে চান?")) {
     try {
-      // স্ক্রিন সাথে সাথে খালি করে দেওয়া
       const box = document.getElementById('actualMessages');
       if (box) box.innerHTML = "";
 
